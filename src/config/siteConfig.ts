@@ -50,6 +50,12 @@ export interface WhyChooseUsItem {
   iconKey: 'design' | 'space' | 'custom' | 'finish' | 'storage' | 'craft';
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 const DEFAULT_WHATSAPP_MESSAGE =
   'Hello Lucknow Modular Kitchen, I am interested in your modular kitchen designs. Please share your designs, details and pricing.';
 
@@ -107,26 +113,26 @@ export const siteConfig = {
   hero: {
     headline: 'Where Beautiful Kitchens Meet Thoughtful Design.',
     subtitle:
-      'Transforming everyday spaces into elegant, functional and thoughtfully designed kitchens.',
+      'Transforming everyday spaces into elegant, functional and thoughtfully designed modular kitchens in Lucknow.',
     image: '/src/assets/images/hero_luxury_kitchen_1797155587775.jpg',
     imageAlt:
-      'Luxury modern modular kitchen with matte ivory cabinetry, fluted walnut tall units, and marble waterfall island',
+      'Modern modular kitchen in Lucknow featuring matte ivory cabinetry, fluted walnut tall units, and marble waterfall island',
   },
 
   about: {
     heading: 'Designed Around Your Lifestyle.',
     paragraphs: [
-      'A well-designed kitchen anchors daily life. At Lucknow Modular Kitchen, every space begins with how your household cooks, gathers, and stores essentials—balancing refined visual calm with practical ergonomics.',
-      'We focus on modern modular kitchen layouts tailored to exact room dimensions, pairing durable surfaces and smart internal storage hardware with clean, enduring proportions.',
+      'A well-designed kitchen anchors daily life. As a dedicated modular kitchen designer in Lucknow, Lucknow Modular Kitchen starts every project with how your household cooks, gathers, and stores essentials—balancing refined visual calm with practical ergonomics.',
+      'Our kitchen interior design service focuses on custom modular kitchen layouts tailored to exact room dimensions, combining durable finishes and smart storage hardware with thoughtful options suited for both luxury and affordable modular kitchen budgets in Lucknow.',
     ],
     highlights: [
-      { label: 'Approach', value: 'Customised Space Planning' },
+      { label: 'Approach', value: 'Custom Modular Kitchen Planning' },
       { label: 'Storage', value: 'Smart Ergonomic Organisers' },
-      { label: 'Aesthetic', value: 'Warm Minimalist Finishes' },
+      { label: 'Aesthetic', value: 'Modern Minimalist Finishes' },
     ],
     image: '/src/assets/images/kitchen_contemporary_detail_1797155590910.jpg',
     imageAlt:
-      'Custom walnut veneer and taupe matte modular kitchen pantry cabinetry with illuminated niche',
+      'Custom modular kitchen pantry in Lucknow with walnut veneer and matte taupe cabinetry',
   },
 
   designCategories: [
@@ -389,6 +395,35 @@ export const siteConfig = {
       durationLabel: 'Storage Guide',
     },
   ] as YouTubeVideoItem[],
+
+  faqs: [
+    {
+      id: 'faq-1',
+      question: 'What modular kitchen layouts do you design in Lucknow?',
+      answer:
+        'Lucknow Modular Kitchen designs custom L-shaped, U-shaped, parallel galley, island, straight-line, and contemporary handleless modular kitchens tailored to your floor plan and daily cooking workflow.',
+    },
+    {
+      id: 'faq-2',
+      question:
+        'Do you offer custom modular kitchen solutions for compact and spacious homes?',
+      answer:
+        'Yes. Every custom modular kitchen is planned around exact site measurements, optimizing corner storage, tall pantry units, and worktop depth for both compact apartments and large residences in Lucknow.',
+    },
+    {
+      id: 'faq-3',
+      question:
+        'Can I plan an affordable modular kitchen in Lucknow without compromising on finish?',
+      answer:
+        'Yes. We help homeowners select cabinetry materials, matte or acrylic finishes, hardware, and storage modules that align with both functional requirements and project budgets.',
+    },
+    {
+      id: 'faq-4',
+      question: 'How can I enquire about modular kitchen designs and pricing?',
+      answer:
+        'You can message us directly on WhatsApp or call +91 831 834 3028, or visit our Bajrang Nagar, Kalyanpur address in Lucknow to discuss layouts, materials, and estimates.',
+    },
+  ] as FaqItem[],
 };
 
 export function getWhatsAppUrl(customMessage?: string): string {

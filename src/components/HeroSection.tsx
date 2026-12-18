@@ -14,6 +14,7 @@ export function HeroSection() {
           src={siteConfig.hero.image}
           alt={siteConfig.hero.imageAlt}
           loading="eager"
+          fetchPriority="high"
           containerClassName="w-full h-full"
           className="w-full h-full object-cover object-center"
           fallbackTitle={siteConfig.businessName}

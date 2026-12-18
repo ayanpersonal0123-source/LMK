@@ -12,6 +12,7 @@ import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 import { InstagramSection } from './components/InstagramSection';
 import { YouTubeSection } from './components/YouTubeSection';
 import { TrustAndContactSection } from './components/TrustAndContactSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
@@ -35,6 +36,7 @@ export default function App() {
         <WhyChooseUsSection />
         <InstagramSection />
         <YouTubeSection />
+        <FaqSection />
         <TrustAndContactSection />
       </main>
 
