@@ -1,0 +1,65 @@
+import { useState } from 'react';
+
+interface SafeImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  containerClassName?: string;
+  loading?: 'lazy' | 'eager';
+  fallbackTitle?: string;
+}
+
+export function SafeImage({
+  src,
+  alt,
+  className = '',
+  containerClassName = '',
+  loading = 'lazy',
+  fallbackTitle,
+}: SafeImageProps) {
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  if (failed || !src) {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center bg-[#D8C8B3]/45 text-[#594638] p-6 text-center ${containerClassName}`}
+        role="img"
+        aria-label={alt}
+      >
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          className="mb-3 opacity-70"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="1" />
+          <path d="M3 10h18M9 10v10M15 10v10" />
+        </svg>
+        <span className="font-serif text-sm tracking-wide text-[#292929]">
+          {fallbackTitle || alt}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative overflow-hidden bg-[#D8C8B3]/30 ${containerClassName}`}>
+      <img
+        src={src}
+        alt={alt}
+        loading={loading}
+        referrerPolicy="no-referrer"
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={`transition-opacity duration-500 ${
+          loaded ? 'opacity-100' : 'opacity-90'
+        } ${className}`}
+      />
+    </div>
+  );
+}
