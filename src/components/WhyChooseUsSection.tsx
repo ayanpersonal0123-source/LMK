@@ -10,7 +10,7 @@ import {
 import { siteConfig, WhyChooseUsItem } from '../config/siteConfig';
 
 function PillarIcon({ iconKey }: { iconKey: WhyChooseUsItem['iconKey'] }) {
-  const props = { className: 'w-5 h-5 text-[#594638]', strokeWidth: 1.35, 'aria-hidden': true as const };
+  const props = { className: 'w-5 h-5 text-[#747653]', strokeWidth: 1.4, 'aria-hidden': true as const };
 
   switch (iconKey) {
     case 'design':
@@ -30,18 +30,19 @@ function PillarIcon({ iconKey }: { iconKey: WhyChooseUsItem['iconKey'] }) {
 
 export function WhyChooseUsSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#D8C8B3]/35 border-y border-[#292929]/8">
+    <section className="py-20 md:py-28 bg-[#F5EEE4] border-y border-[#999B82]/25">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="max-w-2xl mb-14">
-          <p className="text-xs tracking-[0.18em] text-[#A58A6A] font-semibold mb-3">
-            Craft & Execution
+          <p className="text-[11px] md:text-xs uppercase tracking-[0.2em] text-[#747653] font-semibold mb-3 flex items-center gap-3">
+            <span className="inline-block w-5 h-[1.5px] bg-[#B68A60]" aria-hidden="true" />
+            <span>Craft & Execution</span>
           </p>
-          <h2 className="font-serif text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.14] tracking-[-0.01em] text-[#292929] font-normal">
+          <h2 className="font-serif text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.14] tracking-[-0.01em] text-[#37382F] font-normal">
             Thoughtful Details From Layout to Installation.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#292929]/12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {siteConfig.whyChooseUs.map((item, idx) => (
             <motion.div
               key={item.number}
@@ -53,20 +54,22 @@ export function WhyChooseUsSection() {
                 delay: idx * 0.05,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="p-8 md:p-10 border-r border-b border-[#292929]/12 bg-[#F7F5F0]/55 hover:bg-[#F7F5F0] transition-colors duration-300"
+              className="p-8 md:p-9 rounded-md border border-[#999B82]/28 bg-[#FFF9F1] hover:border-[#747653]/55 transition-colors duration-300"
             >
-              <div className="flex items-center justify-between mb-8">
-                <PillarIcon iconKey={item.iconKey} />
-                <span className="text-xs font-medium tracking-[0.14em] text-[#A58A6A] tabular-nums">
+              <div className="flex items-center justify-between mb-7">
+                <span className="w-10 h-10 rounded-md bg-[#F5EEE4] border border-[#999B82]/25 flex items-center justify-center">
+                  <PillarIcon iconKey={item.iconKey} />
+                </span>
+                <span className="text-xs font-semibold tracking-[0.14em] text-[#B68A60] tabular-nums">
                   {item.number}
                 </span>
               </div>
 
-              <h3 className="font-serif text-xl md:text-2xl text-[#292929] font-normal mb-3">
+              <h3 className="font-serif text-xl md:text-2xl text-[#37382F] font-normal mb-3">
                 {item.title}
               </h3>
 
-              <p className="text-sm md:text-[15px] leading-relaxed text-[#292929]/75">
+              <p className="text-sm md:text-[15px] leading-relaxed text-[#37382F]/80">
                 {item.description}
               </p>
             </motion.div>

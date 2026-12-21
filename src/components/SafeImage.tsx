@@ -25,7 +25,7 @@ export function SafeImage({
   if (failed || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#D8C8B3]/45 text-[#594638] p-6 text-center ${containerClassName}`}
+        className={`flex flex-col items-center justify-center bg-[#999B82]/18 text-[#747653] p-6 text-center ${containerClassName}`}
         role="img"
         aria-label={alt}
       >
@@ -42,7 +42,7 @@ export function SafeImage({
           <rect x="3" y="4" width="18" height="16" rx="1" />
           <path d="M3 10h18M9 10v10M15 10v10" />
         </svg>
-        <span className="font-serif text-sm tracking-wide text-[#292929]">
+        <span className="font-serif text-sm tracking-wide text-[#37382F]">
           {fallbackTitle || alt}
         </span>
       </div>
@@ -50,7 +50,7 @@ export function SafeImage({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#D8C8B3]/30 ${containerClassName}`}>
+    <div className={`relative overflow-hidden bg-[#999B82]/15 ${containerClassName}`}>
       <img
         src={src}
         alt={alt}

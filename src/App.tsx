@@ -18,10 +18,10 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#292929] flex flex-col">
+    <div className="min-h-screen bg-[#F5EEE4] text-[#37382F] flex flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#292929] focus:text-[#FFFFFF] focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#263C32] focus:text-[#FFF9F1] focus:text-sm"
       >
         Skip to main content
       </a>

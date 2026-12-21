@@ -15,7 +15,7 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
       <span
         className={`inline-flex items-center shrink-0 ${
           variant === 'dark'
-            ? 'bg-[#F7F5F0] px-3 py-1.5'
+            ? 'bg-[#FFF9F1] px-3 py-1.5 rounded-sm'
             : ''
         }`}
       >
@@ -36,7 +36,7 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
     <span
       className={`font-serif tracking-tight font-medium whitespace-nowrap shrink-0 transition-colors ${
         size === 'footer' ? 'text-xl md:text-2xl' : 'text-lg md:text-xl'
-      } ${variant === 'dark' ? 'text-[#FFFFFF]' : 'text-[#292929]'}`}
+      } ${variant === 'dark' ? 'text-[#FFF9F1]' : 'text-[#263C32]'}`}
     >
       {siteConfig.businessName}
     </span>

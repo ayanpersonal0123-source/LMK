@@ -48,24 +48,24 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#292929]/95 backdrop-blur-sm flex flex-col justify-between p-4 md:p-8"
+      className="fixed inset-0 z-50 bg-[#263C32]/96 backdrop-blur-sm flex flex-col justify-between p-4 md:p-8"
       role="dialog"
       aria-modal="true"
       aria-label={activeItem.title}
       onClick={onClose}
     >
       <div
-        className="flex items-center justify-between text-[#F7F5F0]"
+        className="flex items-center justify-between text-[#FFF9F1]"
         onClick={(e) => e.stopPropagation()}
       >
-        <span className="text-xs tracking-[0.16em] text-[#D8C8B3] tabular-nums">
+        <span className="text-xs tracking-[0.16em] text-[#F5EEE4]/85 tabular-nums">
           {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
         </span>
 
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center justify-center w-11 h-11 text-[#F7F5F0] hover:bg-[#FFFFFF]/10 transition-colors focus-visible:outline-2 focus-visible:outline-[#FFFFFF]"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-md text-[#FFF9F1] hover:bg-[#FFF9F1]/10 transition-colors focus-visible:outline-2 focus-visible:outline-[#FFF9F1]"
           aria-label="Close image viewer"
         >
           <X className="w-5 h-5" aria-hidden="true" />
@@ -80,14 +80,14 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
           <button
             type="button"
             onClick={handlePrev}
-            className="hidden md:inline-flex items-center justify-center w-12 h-12 mr-4 text-[#F7F5F0] border border-[#F7F5F0]/20 hover:bg-[#FFFFFF]/10 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-[#FFFFFF]"
+            className="hidden md:inline-flex items-center justify-center w-12 h-12 mr-4 rounded-md text-[#FFF9F1] border border-[#FFF9F1]/25 hover:bg-[#FFF9F1]/10 hover:border-[#999B82] transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-[#FFF9F1]"
             aria-label="Previous kitchen photograph"
           >
             <ChevronLeft className="w-5 h-5" aria-hidden="true" />
           </button>
         )}
 
-        <div className="max-w-5xl max-h-full flex items-center justify-center overflow-hidden">
+        <div className="max-w-5xl max-h-full flex items-center justify-center overflow-hidden rounded-sm">
           <img
             src={activeItem.image}
             alt={activeItem.alt}
@@ -100,7 +100,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
           <button
             type="button"
             onClick={handleNext}
-            className="hidden md:inline-flex items-center justify-center w-12 h-12 ml-4 text-[#F7F5F0] border border-[#F7F5F0]/20 hover:bg-[#FFFFFF]/10 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-[#FFFFFF]"
+            className="hidden md:inline-flex items-center justify-center w-12 h-12 ml-4 rounded-md text-[#FFF9F1] border border-[#FFF9F1]/25 hover:bg-[#FFF9F1]/10 hover:border-[#999B82] transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-[#FFF9F1]"
             aria-label="Next kitchen photograph"
           >
             <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -109,14 +109,14 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
       </div>
 
       <div
-        className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#F7F5F0]/15 text-[#F7F5F0]"
+        className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#FFF9F1]/18 text-[#FFF9F1]"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
-          <p className="text-xs text-[#D8C8B3] mb-1">
+          <p className="text-xs uppercase tracking-[0.12em] text-[#F5EEE4]/80 mb-1">
             {activeItem.category} · {activeItem.finish}
           </p>
-          <h3 className="font-serif text-xl md:text-2xl text-[#FFFFFF] font-normal">
+          <h3 className="font-serif text-xl md:text-2xl text-[#FFF9F1] font-normal">
             {activeItem.title}
           </h3>
         </div>
@@ -127,7 +127,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
               <button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center justify-center w-11 h-11 border border-[#F7F5F0]/25 text-[#F7F5F0]"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#FFF9F1]/30 text-[#FFF9F1]"
                 aria-label="Previous kitchen photograph"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -135,7 +135,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center justify-center w-11 h-11 border border-[#F7F5F0]/25 text-[#F7F5F0]"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#FFF9F1]/30 text-[#FFF9F1]"
                 aria-label="Next kitchen photograph"
               >
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -149,7 +149,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 bg-[#F7F5F0] text-[#292929] text-xs md:text-sm font-medium whitespace-nowrap shrink-0 hover:bg-[#D8C8B3] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#747653] text-[#FFF9F1] text-xs md:text-sm font-medium whitespace-nowrap shrink-0 hover:bg-[#999B82] hover:text-[#263C32] transition-colors"
           >
             <span>Enquire About This Look</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

@@ -23,14 +23,15 @@ export function GallerySection() {
   }, [selectedCategory]);
 
   return (
-    <section id="gallery" className="py-20 md:py-28 bg-[#F7F5F0]">
+    <section id="gallery" className="py-20 md:py-28 bg-[#FFF9F1]">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-xl">
-            <p className="text-xs tracking-[0.18em] text-[#A58A6A] font-semibold mb-3">
-              Project Gallery
+            <p className="text-[11px] md:text-xs uppercase tracking-[0.2em] text-[#747653] font-semibold mb-3 flex items-center gap-3">
+              <span className="inline-block w-5 h-[1.5px] bg-[#B68A60]" aria-hidden="true" />
+              <span>Project Gallery</span>
             </p>
-            <h2 className="font-serif text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.14] tracking-[-0.01em] text-[#292929] font-normal">
+            <h2 className="font-serif text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.14] tracking-[-0.01em] text-[#37382F] font-normal">
               Curated Finishes & Architectural Studies.
             </h2>
           </div>
@@ -38,7 +39,7 @@ export function GallerySection() {
           <div
             role="tablist"
             aria-label="Filter gallery by kitchen category"
-            className="flex flex-wrap items-center gap-1.5 border border-[#292929]/12 bg-[#FFFFFF]/70 p-1"
+            className="flex flex-wrap items-center gap-1.5 rounded-md border border-[#999B82]/35 bg-[#F5EEE4] p-1"
           >
             {CATEGORIES.map((category) => {
               const isActive = selectedCategory === category;
@@ -52,10 +53,10 @@ export function GallerySection() {
                     setSelectedCategory(category);
                     setLightboxIndex(null);
                   }}
-                  className={`px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#594638] ${
+                  className={`px-3.5 py-2 rounded-sm text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#263C32] ${
                     isActive
-                      ? 'bg-[#594638] text-[#FFFFFF]'
-                      : 'text-[#292929]/75 hover:text-[#292929] hover:bg-[#D8C8B3]/35'
+                      ? 'bg-[#747653] text-[#FFF9F1]'
+                      : 'text-[#37382F]/80 hover:text-[#263C32] hover:bg-[#999B82]/22'
                   }`}
                 >
                   {category}
@@ -90,12 +91,12 @@ export function GallerySection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className={`${spanClass} group relative overflow-hidden bg-[#D8C8B3]/35`}
+                className={`${spanClass} group relative rounded-md overflow-hidden bg-[#F5EEE4]`}
               >
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="block w-full h-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#594638]"
+                  className="block w-full h-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263C32]"
                   aria-label={`Open ${item.title} in full view`}
                 >
                   <SafeImage
@@ -108,16 +109,16 @@ export function GallerySection() {
                   />
 
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#292929]/80 via-[#292929]/15 to-transparent opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
+                    className="absolute inset-0 bg-gradient-to-t from-[#263C32]/85 via-[#263C32]/18 to-transparent opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
                     aria-hidden="true"
                   />
 
-                  <div className="absolute top-4 right-4 w-9 h-9 bg-[#F7F5F0]/90 text-[#292929] flex items-center justify-center opacity-90 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute top-4 right-4 w-9 h-9 rounded-sm bg-[#FFF9F1]/92 text-[#263C32] flex items-center justify-center opacity-90 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                     <Maximize2 className="w-4 h-4" aria-hidden="true" />
                   </div>
 
-                  <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-[#FFFFFF] md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-300">
-                    <p className="text-[11px] tracking-[0.14em] text-[#D8C8B3] mb-1">
+                  <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-[#FFF9F1] md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-300">
+                    <p className="text-[11px] uppercase tracking-[0.14em] text-[#F5EEE4]/88 mb-1">
                       {item.category} · {item.finish}
                     </p>
                     <p className="font-serif text-lg md:text-xl font-normal">
@@ -130,15 +131,15 @@ export function GallerySection() {
           })}
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[#292929]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-sm text-[#292929]/75">
+        <div className="mt-12 pt-8 border-t border-[#999B82]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-sm text-[#37382F]/80">
             Select any photograph to inspect cabinetry proportions and finishes, or request a tailored quote.
           </p>
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#594638] text-[#FFFFFF] text-sm font-medium whitespace-nowrap shrink-0 hover:bg-[#292929] transition-colors self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#747653] text-[#FFF9F1] text-sm font-medium whitespace-nowrap shrink-0 hover:bg-[#263C32] transition-colors self-start sm:self-auto"
           >
             <span>Request Designs & Pricing on WhatsApp</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
