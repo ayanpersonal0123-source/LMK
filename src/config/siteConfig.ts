@@ -102,8 +102,8 @@ export const siteConfig = {
   },
 
   social: {
-    instagramUrl: 'https://www.instagram.com/shafeek5365/',
-    instagramHandle: '@shafeek5365',
+    instagramUrl: 'https://www.instagram.com/lucknowmodularkitchen.in/',
+    instagramHandle: '@lucknowmodularkitchen.in',
     youtubeUrl: 'https://www.youtube.com/@lucknowmodularkitchen',
     youtubeHandle: '@lucknowmodularkitchen',
     facebookUrl:
