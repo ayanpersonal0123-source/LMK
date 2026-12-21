@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getResponsiveImageMeta } from '../utils/responsiveImage';
 
 interface SafeImageProps {
   src: string;
@@ -7,7 +8,11 @@ interface SafeImageProps {
   containerClassName?: string;
   loading?: 'lazy' | 'eager';
   fetchPriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+  sizes?: string;
   fallbackTitle?: string;
+  /** Skip opacity fade-in for the LCP hero image so it paints immediately. */
+  priority?: boolean;
 }
 
 export function SafeImage({
@@ -17,10 +22,14 @@ export function SafeImage({
   containerClassName = '',
   loading = 'lazy',
   fetchPriority = 'auto',
+  decoding,
+  sizes = '100vw',
   fallbackTitle,
+  priority = false,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
+  const responsive = getResponsiveImageMeta(src);
 
   if (failed || !src) {
     return (
@@ -49,21 +58,34 @@ export function SafeImage({
     );
   }
 
+  const effectiveDecoding = decoding ?? (priority ? 'sync' : 'async');
+  const imgClass = priority
+    ? className
+    : `transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-90'} ${className}`;
+
   return (
     <div className={`relative overflow-hidden bg-[#999B82]/15 ${containerClassName}`}>
-      <img
-        src={src}
-        alt={alt}
-        loading={loading}
-        decoding="async"
-        fetchPriority={fetchPriority}
-        referrerPolicy="no-referrer"
-        onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
-        className={`transition-opacity duration-500 ${
-          loaded ? 'opacity-100' : 'opacity-90'
-        } ${className}`}
-      />
+      <picture className="block w-full h-full">
+        {responsive && (
+          <>
+            <source type="image/avif" srcSet={responsive.avifSrcSet} sizes={sizes} />
+            <source type="image/webp" srcSet={responsive.webpSrcSet} sizes={sizes} />
+          </>
+        )}
+        <img
+          src={src}
+          alt={alt}
+          width={responsive?.width}
+          height={responsive?.height}
+          loading={loading}
+          decoding={effectiveDecoding}
+          fetchPriority={fetchPriority}
+          referrerPolicy="no-referrer"
+          onLoad={priority ? undefined : () => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={imgClass}
+        />
+      </picture>
     </div>
   );
 }

@@ -1,11 +1,11 @@
-import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { siteConfig, getWhatsAppUrl } from '../config/siteConfig';
 import { SafeImage } from './SafeImage';
+import { Reveal } from './Reveal';
 
 export function DesignCollectionSection() {
   return (
-    <section id="designs" className="py-20 md:py-28 bg-[#F5EEE4] border-y border-[#999B82]/25">
+    <section id="designs" className="py-20 md:py-28 bg-[#F5EEE4] border-y border-[#999B82]/25 cv-auto">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
           <div className="max-w-2xl">
@@ -40,30 +40,31 @@ export function DesignCollectionSection() {
                 ? 'lg:col-span-6'
                 : 'lg:col-span-5';
 
+            const sizes =
+              category.featuredSpan === 'wide'
+                ? '(min-width: 1024px) 56vw, 100vw'
+                : category.featuredSpan === 'tall' || category.id === 'straight'
+                ? '(min-width: 1024px) 48vw, 100vw'
+                : '(min-width: 1024px) 40vw, 100vw';
+
             const aspectClass =
               category.featuredSpan === 'wide'
                 ? 'aspect-[16/10]'
-                : category.featuredSpan === 'tall'
-                ? 'aspect-[4/3]'
                 : 'aspect-[4/3]';
 
             return (
-              <motion.article
+              <Reveal
                 key={category.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{
-                  duration: 0.55,
-                  delay: (index % 2) * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+                as="article"
+                delayMs={(index % 2) * 80}
+                rootMargin="-60px 0px"
                 className={`${colSpanClass} group flex flex-col bg-[#FFF9F1] rounded-md border border-[#999B82]/25 overflow-hidden`}
               >
                 <div className="overflow-hidden bg-[#F5EEE4]">
                   <SafeImage
                     src={category.image}
                     alt={category.alt}
+                    sizes={sizes}
                     containerClassName={`w-full ${aspectClass}`}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     fallbackTitle={category.title}
@@ -104,7 +105,7 @@ export function DesignCollectionSection() {
                     </a>
                   </div>
                 </div>
-              </motion.article>
+              </Reveal>
             );
           })}
         </div>

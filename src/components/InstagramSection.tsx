@@ -1,11 +1,11 @@
-import { motion } from 'motion/react';
 import { ArrowUpRight, Instagram } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { SafeImage } from './SafeImage';
+import { Reveal } from './Reveal';
 
 export function InstagramSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#FFF9F1]">
+    <section className="py-20 md:py-28 bg-[#FFF9F1] cv-auto">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
@@ -32,22 +32,22 @@ export function InstagramSection() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {siteConfig.instagramFeed.map((post, idx) => (
-            <motion.a
+            <Reveal
               key={post.id}
+              as="a"
               href={siteConfig.social.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              delayMs={idx * 50}
+              rootMargin="-40px 0px"
               className="group relative aspect-[4/5] rounded-md overflow-hidden bg-[#F5EEE4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263C32]"
-              aria-label={`${post.title} — View on Instagram`}
+              ariaLabel={`${post.title} — View on Instagram`}
             >
               <SafeImage
                 src={post.image}
                 alt={post.alt}
                 loading="lazy"
+                sizes="(min-width: 1024px) 16vw, (min-width: 768px) 32vw, 48vw"
                 containerClassName="w-full h-full"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 fallbackTitle={post.title}
@@ -61,7 +61,7 @@ export function InstagramSection() {
                   {post.title}
                 </p>
               </div>
-            </motion.a>
+            </Reveal>
           ))}
         </div>
       </div>

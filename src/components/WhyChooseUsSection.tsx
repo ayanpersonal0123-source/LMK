@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import {
   Compass,
   Maximize,
@@ -8,6 +7,7 @@ import {
   Hammer,
 } from 'lucide-react';
 import { siteConfig, WhyChooseUsItem } from '../config/siteConfig';
+import { Reveal } from './Reveal';
 
 function PillarIcon({ iconKey }: { iconKey: WhyChooseUsItem['iconKey'] }) {
   const props = { className: 'w-5 h-5 text-[#747653]', strokeWidth: 1.4, 'aria-hidden': true as const };
@@ -30,7 +30,7 @@ function PillarIcon({ iconKey }: { iconKey: WhyChooseUsItem['iconKey'] }) {
 
 export function WhyChooseUsSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#F5EEE4] border-y border-[#999B82]/25">
+    <section className="py-20 md:py-28 bg-[#F5EEE4] border-y border-[#999B82]/25 cv-auto">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="max-w-2xl mb-14">
           <p className="text-[11px] md:text-xs uppercase tracking-[0.2em] text-[#747653] font-semibold mb-3 flex items-center gap-3">
@@ -44,16 +44,10 @@ export function WhyChooseUsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {siteConfig.whyChooseUs.map((item, idx) => (
-            <motion.div
+            <Reveal
               key={item.number}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{
-                duration: 0.45,
-                delay: idx * 0.05,
-                ease: [0.16, 1, 0.3, 1],
-              }}
+              delayMs={idx * 50}
+              rootMargin="-40px 0px"
               className="p-8 md:p-9 rounded-md border border-[#999B82]/28 bg-[#FFF9F1] hover:border-[#747653]/55 transition-colors duration-300"
             >
               <div className="flex items-center justify-between mb-7">
@@ -72,7 +66,7 @@ export function WhyChooseUsSection() {
               <p className="text-sm md:text-[15px] leading-relaxed text-[#37382F]/80">
                 {item.description}
               </p>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -25,6 +25,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileOpen(false);
@@ -32,7 +33,7 @@ export function Navbar() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [mobileOpen]);
 
   const handleLinkClick = () => {
     setMobileOpen(false);
@@ -40,10 +41,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? 'bg-[#FFF9F1]/96 backdrop-blur-md border-b border-[#999B82]/30'
-          : 'bg-[#F5EEE4]/95 backdrop-blur-sm border-b border-[#999B82]/15'
+          ? 'bg-[#FFF9F1]/98 border-b border-[#999B82]/30'
+          : 'bg-[#F5EEE4]/98 border-b border-[#999B82]/15'
       }`}
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-10 h-14 md:h-[76px] flex items-center justify-between gap-8">
@@ -63,7 +64,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#263C32] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#747653] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#747653]"
+              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#263C32] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#747653] hover:after:w-full after:transition-[width] after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#747653]"
             >
               {link.label}
             </a>

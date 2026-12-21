@@ -9,7 +9,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="py-20 md:py-24 bg-[#FFF9F1] border-t border-[#999B82]/25"
+      className="py-20 md:py-24 bg-[#FFF9F1] border-t border-[#999B82]/25 cv-auto"
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">

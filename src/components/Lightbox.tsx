@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { GalleryItem, getWhatsAppUrl } from '../config/siteConfig';
+import { getResponsiveImageMeta } from '../utils/responsiveImage';
 
 interface LightboxProps {
   items: GalleryItem[];
@@ -12,6 +13,7 @@ interface LightboxProps {
 export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxProps) {
   const isOpen = activeIndex !== null && items[activeIndex] !== undefined;
   const activeItem = isOpen ? items[activeIndex] : null;
+  const responsive = activeItem ? getResponsiveImageMeta(activeItem.image) : null;
 
   useEffect(() => {
     if (!isOpen || activeIndex === null) return;
@@ -48,7 +50,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#263C32]/96 backdrop-blur-sm flex flex-col justify-between p-4 md:p-8"
+      className="fixed inset-0 z-50 bg-[#263C32]/97 flex flex-col justify-between p-4 md:p-8"
       role="dialog"
       aria-modal="true"
       aria-label={activeItem.title}
@@ -88,12 +90,23 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
         )}
 
         <div className="max-w-5xl max-h-full flex items-center justify-center overflow-hidden rounded-sm">
-          <img
-            src={activeItem.image}
-            alt={activeItem.alt}
-            referrerPolicy="no-referrer"
-            className="max-h-[68vh] md:max-h-[74vh] w-auto object-contain select-none"
-          />
+          <picture className="flex items-center justify-center">
+            {responsive && (
+              <>
+                <source type="image/avif" srcSet={responsive.avifSrcSet} sizes="92vw" />
+                <source type="image/webp" srcSet={responsive.webpSrcSet} sizes="92vw" />
+              </>
+            )}
+            <img
+              src={activeItem.image}
+              alt={activeItem.alt}
+              width={responsive?.width}
+              height={responsive?.height}
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="max-h-[68vh] md:max-h-[74vh] w-auto object-contain select-none"
+            />
+          </picture>
         </div>
 
         {items.length > 1 && (

@@ -1,9 +1,34 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, MapPin, Phone, Star, MessageCircle, Instagram, Youtube, Facebook } from 'lucide-react';
 import { siteConfig, getWhatsAppUrl } from '../config/siteConfig';
 
 export function TrustAndContactSection() {
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+
+  useEffect(() => {
+    const node = mapContainerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="contact" className="bg-[#F5EEE4] border-t border-[#999B82]/25">
+    <section id="contact" className="bg-[#F5EEE4] border-t border-[#999B82]/25 cv-auto">
       {/* Customer Trust Strip */}
       <div className="border-b border-[#999B82]/25 bg-[#999B82]/14">
         <div className="max-w-[1360px] mx-auto px-5 md:px-10 py-10 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -141,14 +166,23 @@ export function TrustAndContactSection() {
           </div>
 
           <div className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[360px] lg:min-h-[480px] rounded-md bg-[#FFF9F1] border border-[#999B82]/30 overflow-hidden">
-              <iframe
-                title="Lucknow Modular Kitchen Location Map"
-                src={siteConfig.googleMaps.embedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full min-h-[360px] lg:min-h-[480px] border-0 grayscale-[18%] contrast-[96%]"
-              />
+            <div
+              ref={mapContainerRef}
+              className="relative flex-1 min-h-[360px] lg:min-h-[480px] rounded-md bg-[#FFF9F1] border border-[#999B82]/30 overflow-hidden"
+            >
+              {shouldLoadMap ? (
+                <iframe
+                  title="Lucknow Modular Kitchen Location Map"
+                  src={siteConfig.googleMaps.embedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full min-h-[360px] lg:min-h-[480px] border-0 grayscale-[18%] contrast-[96%]"
+                />
+              ) : (
+                <div className="w-full h-full min-h-[360px] lg:min-h-[480px] flex items-center justify-center bg-[#F5EEE4]/70 text-sm text-[#747653]">
+                  Loading map…
+                </div>
+              )}
             </div>
 
             <div className="mt-4 flex items-center justify-between text-xs text-[#37382F]/75">

@@ -1,36 +1,29 @@
-import { motion } from 'motion/react';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { SafeImage } from './SafeImage';
+import { Reveal } from './Reveal';
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-20 md:py-28 bg-[#FFF9F1]">
+    <section id="about" className="py-20 md:py-28 bg-[#FFF9F1] cv-auto">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
-          >
+          <Reveal rootMargin="-80px 0px" className="lg:col-span-6">
             <div className="h-full rounded-md overflow-hidden border border-[#999B82]/25 bg-[#F5EEE4]">
               <SafeImage
                 src={siteConfig.about.image}
                 alt={siteConfig.about.imageAlt}
+                sizes="(min-width: 1024px) 48vw, 100vw"
                 containerClassName="w-full aspect-[4/5] lg:aspect-auto lg:h-full min-h-[420px]"
                 className="w-full h-full object-cover"
                 fallbackTitle="Lucknow Modular Kitchen Interior"
               />
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          <Reveal
+            rootMargin="-80px 0px"
+            delayMs={100}
             className="lg:col-span-6 flex flex-col justify-between py-2"
           >
             <div>
@@ -93,7 +86,7 @@ export function AboutSection() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

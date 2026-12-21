@@ -1,9 +1,12 @@
-import { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { siteConfig, getWhatsAppUrl, GalleryItem } from '../config/siteConfig';
 import { SafeImage } from './SafeImage';
-import { Lightbox } from './Lightbox';
+import { Reveal } from './Reveal';
+
+const Lightbox = lazy(() =>
+  import('./Lightbox').then((mod) => ({ default: mod.Lightbox }))
+);
 
 const CATEGORIES: Array<'All' | GalleryItem['category']> = [
   'All',
@@ -23,7 +26,7 @@ export function GallerySection() {
   }, [selectedCategory]);
 
   return (
-    <section id="gallery" className="py-20 md:py-28 bg-[#FFF9F1]">
+    <section id="gallery" className="py-20 md:py-28 bg-[#FFF9F1] cv-auto">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-xl">
@@ -77,6 +80,12 @@ export function GallerySection() {
               ? 'md:col-span-4'
               : 'md:col-span-6';
 
+            const sizes = isHeroTile
+              ? '(min-width: 768px) 64vw, 100vw'
+              : isPortraitTile
+              ? '(min-width: 768px) 32vw, 100vw'
+              : '(min-width: 768px) 48vw, 100vw';
+
             const aspectClass = isHeroTile
               ? 'aspect-[16/10]'
               : isPortraitTile
@@ -84,13 +93,10 @@ export function GallerySection() {
               : 'aspect-[4/3]';
 
             return (
-              <motion.figure
+              <Reveal
                 key={item.id}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                as="figure"
+                rootMargin="-40px 0px"
                 className={`${spanClass} group relative rounded-md overflow-hidden bg-[#F5EEE4]`}
               >
                 <button
@@ -103,6 +109,7 @@ export function GallerySection() {
                     src={item.image}
                     alt={item.alt}
                     loading="lazy"
+                    sizes={sizes}
                     containerClassName={`w-full ${aspectClass}`}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     fallbackTitle={item.title}
@@ -117,7 +124,7 @@ export function GallerySection() {
                     <Maximize2 className="w-4 h-4" aria-hidden="true" />
                   </div>
 
-                  <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-[#FFF9F1] md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-300">
+                  <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-[#FFF9F1] md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-[transform,opacity] duration-300">
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#F5EEE4]/88 mb-1">
                       {item.category} · {item.finish}
                     </p>
@@ -126,7 +133,7 @@ export function GallerySection() {
                     </p>
                   </figcaption>
                 </button>
-              </motion.figure>
+              </Reveal>
             );
           })}
         </div>
@@ -147,12 +154,16 @@ export function GallerySection() {
         </div>
       </div>
 
-      <Lightbox
-        items={filteredItems}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onNavigate={(newIndex) => setLightboxIndex(newIndex)}
-      />
+      {lightboxIndex !== null && (
+        <Suspense fallback={null}>
+          <Lightbox
+            items={filteredItems}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onNavigate={(newIndex) => setLightboxIndex(newIndex)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

@@ -14,7 +14,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#263C32] text-[#F5EEE4] pt-16 pb-10">
+    <footer className="bg-[#263C32] text-[#F5EEE4] pt-16 pb-10 cv-auto">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[#FFF9F1]/14">
           <div className="md:col-span-5">
